@@ -6,6 +6,11 @@ import Dashboard from './components/Dashboard'
 import Chat from './components/Chat'
 import DriverMatching from './components/DriverMatching'
 import History from './components/History'
+import Settings from './components/Settings'
+import Analytics from './components/Analytics'
+import NotFound from './components/NotFound'
+import ErrorBoundary from './components/ErrorBoundary'
+import Loading from './components/Loading'
 import Navbar from './components/Navbar'
 import { checkAuth } from './services/api'
 
@@ -31,20 +36,14 @@ function App() {
   }, [])
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Загрузка...</p>
-        </div>
-      </div>
-    )
+    return <Loading />
   }
 
   return (
-    <Router>
-      <div className="min-h-screen bg-gray-50">
-        {user && <Navbar user={user} setUser={setUser} />}
+    <ErrorBoundary>
+      <Router>
+        <div className="min-h-screen">
+          {user && <Navbar user={user} setUser={setUser} />}
         
         <Routes>
           <Route 
@@ -90,14 +89,32 @@ function App() {
             } 
           />
           <Route 
+            path="/settings" 
+            element={
+              user ? <Settings user={user} setUser={setUser} /> : <Navigate to="/login" />
+            } 
+          />
+          <Route 
+            path="/analytics" 
+            element={
+              user ? <Analytics user={user} /> : <Navigate to="/login" />
+            } 
+          />
+          <Route 
             path="/" 
             element={
               user ? <Navigate to="/dashboard" /> : <Navigate to="/login" />
             } 
           />
+          <Route 
+            path="*" 
+            element={<NotFound />} 
+          />
         </Routes>
       </div>
-    </Router>
+      </Router>
+    </ErrorBoundary>
+
   )
 }
 

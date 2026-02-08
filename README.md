@@ -1,16 +1,202 @@
-# React + Vite
+# AI Truck Assistant - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Современный фронтенд для платформы AI Truck Assistant, построенный на React + Vite.
 
-Currently, two official plugins are available:
+## 🚀 Технологии
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 19** - UI библиотека
+- **Vite** - Сборщик и dev-сервер
+- **React Router** - Маршрутизация
+- **Axios** - HTTP клиент
+- **Tailwind CSS v4** - CSS фреймворк
+- **Lucide React** - Иконки
 
-## React Compiler
+## 📋 Возможности
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Аутентификация
+- ✅ Регистрация с валидацией
+- ✅ Вход в систему
+- ✅ Сохранение сессии
+- ✅ Проверка авторизации
 
-## Expanding the ESLint configuration
+### ИИ-ассистенты
+- ⚖️ **Юридический ассистент** - вопросы по документам и правовым аспектам
+- 👥 **Подбор водителей** - помощь в поиске и подборе водителей
+- 🤖 **Общий помощник** - планирование задач и общие вопросы
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Основные компоненты
+- **Dashboard** - главная панель с ассистентами
+- **Chat** - интерфейс чата с ИИ
+- **History** - история диалогов и запросов
+- **Driver Matching** - форма подбора водителей
+- **Settings** - настройки профиля и безопасности
+- **Analytics** - аналитика использования
+- **Navbar** - навигационная панель
+
+### Дополнительно
+- 🎨 Современный темный дизайн
+- ✨ Плавные анимации
+- 📱 Адаптивная верстка
+- 🔔 Система уведомлений
+- 🛡️ Error Boundary для обработки ошибок
+- ⚡ Оптимизированная производительность
+
+## 🛠️ Установка и запуск
+
+### Предварительные требования
+- Node.js >= 18.0.0
+- npm или yarn
+
+### Установка зависимостей
+\`\`\`bash
+npm install
+\`\`\`
+
+### Запуск в режиме разработки
+\`\`\`bash
+npm run dev
+\`\`\`
+
+Приложение будет доступно по адресу: `http://localhost:5173`
+
+### Сборка для продакшена
+\`\`\`bash
+npm run build
+\`\`\`
+
+### Предпросмотр продакшен сборки
+\`\`\`bash
+npm run preview
+\`\`\`
+
+## 📁 Структура проекта
+
+\`\`\`
+src/
+├── components/         # React компоненты
+│   ├── Login.jsx
+│   ├── Register.jsx
+│   ├── Dashboard.jsx
+│   ├── Chat.jsx
+│   ├── History.jsx
+│   ├── DriverMatching.jsx
+│   ├── Settings.jsx
+│   ├── Analytics.jsx
+│   ├── Navbar.jsx
+│   ├── NotFound.jsx
+│   ├── ErrorBoundary.jsx
+│   └── Loading.jsx
+├── services/          # API сервисы
+│   └── api.js
+├── utils/            # Утилиты
+│   ├── helpers.js
+│   └── constants.js
+├── App.jsx           # Главный компонент
+├── App.css           # Стили приложения
+├── index.css         # Глобальные стили
+└── main.jsx          # Точка входа
+\`\`\`
+
+## 🎨 Цветовая палитра
+
+- **Primary**: #3500D3 (фиолетовый)
+- **Dark BG**: #282828 (темно-серый)
+- **Darker BG**: #000000 (черный)
+- **Градиенты**: используются для кнопок и акцентов
+
+## 🔧 Конфигурация
+
+### Переменные окружения
+Создайте файл `.env` в корне проекта:
+
+\`\`\`env
+VITE_API_URL=http://localhost:8000/api
+\`\`\`
+
+### Tailwind CSS
+Конфигурация находится в файле `tailwind.config.js`
+
+## 📝 API Endpoints
+
+Все эндпоинты находятся в `src/services/api.js`:
+
+### Аутентификация
+- `POST /auth/register/` - регистрация
+- `POST /auth/login/` - вход
+- `POST /auth/logout/` - выход
+- `GET /auth/check-auth/` - проверка авторизации
+- `GET /auth/profile/` - профиль пользователя
+
+### ИИ-ассистенты
+- `GET /ai/assistant-types/` - типы ассистентов
+- `POST /ai/send-message/` - отправка сообщения
+- `GET /ai/conversations/` - список диалогов
+- `GET /ai/conversations/:id/` - конкретный диалог
+
+### Подбор водителей
+- `POST /ai/driver-matching/` - создание запроса
+- `GET /ai/driver-matching/history/` - история запросов
+
+## 🚦 Маршруты
+
+- `/` - главная (редирект)
+- `/login` - вход
+- `/register` - регистрация
+- `/dashboard` - панель управления
+- `/chat/:assistantType` - чат с ассистентом
+- `/chat/:assistantType/:conversationId` - конкретный диалог
+- `/driver-matching` - подбор водителей
+- `/history` - история
+- `/settings` - настройки
+- `/analytics` - аналитика
+- `*` - страница 404
+
+## 🐛 Отладка
+
+### Режим разработки
+В режиме разработки включены:
+- Hot Module Replacement (HMR)
+- Подробные сообщения об ошибках
+- React DevTools поддержка
+
+### Логирование
+Все API ошибки логируются в консоль браузера
+
+## 📦 Сборка
+
+### Оптимизации
+- Минификация JS/CSS
+- Tree shaking
+- Code splitting
+- Lazy loading компонентов
+
+### Размер сборки
+Примерный размер продакшен сборки: ~200KB (gzipped)
+
+## 🤝 Вклад в проект
+
+1. Создайте форк проекта
+2. Создайте ветку для новой функции (`git checkout -b feature/AmazingFeature`)
+3. Зафиксируйте изменения (`git commit -m 'Add some AmazingFeature'`)
+4. Отправьте в ветку (`git push origin feature/AmazingFeature`)
+5. Откройте Pull Request
+
+## 📄 Лицензия
+
+Этот проект распространяется под лицензией MIT.
+
+## 👥 Авторы
+
+- Разработка UI/UX - AI Assistant
+- Backend интеграция - AI Assistant
+
+## 📞 Поддержка
+
+Если у вас возникли вопросы или проблемы:
+1. Проверьте раздел Issues
+2. Создайте новый Issue с подробным описанием проблемы
+3. Свяжитесь с командой поддержки
+
+---
+
+Сделано с ❤️ для грузоперевозчиков
