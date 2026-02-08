@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { logout } from '../services/api'
+import { useNotifications } from '../hooks/useNotifications'
 import { 
   Menu, 
   X, 
@@ -12,6 +13,7 @@ import {
   ChevronDown,
   Settings,
   Bell,
+  BellRing,
   User,
   Shield,
   HelpCircle,
@@ -23,11 +25,16 @@ export default function Navbar({ user, setUser }) {
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [notifications, setNotifications] = useState([
-    { id: 1, text: 'Новый маршрут доступен', time: '5 мин назад', read: false },
-    { id: 2, text: 'Обновление системы', time: '2 часа назад', read: true },
-  ])
   const location = useLocation()
+  
+  // Используем хук для управления уведомлениями
+  const {
+    notifications,
+    unreadCount,
+    permission,
+    requestPermission,
+    markAsRead
+  } = useNotifications()
 
   // Получаем роль пользователя
   const userRole = user?.profile?.role || user?.role || 'trucker'
@@ -68,10 +75,48 @@ export default function Navbar({ user, setUser }) {
     }
   }
 
-  const unreadNotifications = notifications.filter(n => !n.read).length
+  const handleNotificationClick = async (notification) => {
+    if (!notification.is_read) {
+      await markAsRead(notification.id)
+    }
+    if (notification.link) {
+      window.location.href = notification.link
+    }
+    setNotificationsOpen(false)
+  }
 
   return (
     <>
+      {/* Баннер запроса разрешения на уведомления */}
+      {permission === 'default' && (
+        <div className="fixed top-16 left-0 right-0 z-40 bg-gradient-to-r from-blue-600 to-cyan-600 shadow-lg">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <BellRing className="w-5 h-5 text-white animate-pulse" />
+                <p className="text-white text-sm font-medium">
+                  Включите уведомления, чтобы получать важные обновления в реальном времени
+                </p>
+              </div>
+              <div className="flex items-center space-x-2">
+                <button
+                  onClick={requestPermission}
+                  className="px-4 py-2 bg-white text-blue-600 rounded-lg text-sm font-semibold hover:bg-gray-100 transition-colors"
+                >
+                  Включить
+                </button>
+                <button
+                  onClick={() => {}}
+                  className="px-3 py-2 text-white hover:bg-white/10 rounded-lg text-sm transition-colors"
+                >
+                  Позже
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled 
           ? 'bg-gray-900/95 backdrop-blur-xl border-b border-gray-700/50 shadow-2xl' 
@@ -138,9 +183,9 @@ export default function Navbar({ user, setUser }) {
                   className="p-2 text-gray-400 hover:text-cyan-400 hover:bg-cyan-500/10 rounded-lg transition-colors relative"
                 >
                   <Bell className="w-5 h-5" />
-                  {unreadNotifications > 0 && (
+                  {unreadCount > 0 && (
                     <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center animate-pulse">
-                      {unreadNotifications}
+                      {unreadCount}
                     </span>
                   )}
                 </button>
@@ -156,32 +201,43 @@ export default function Navbar({ user, setUser }) {
                       <div className="p-4 border-b border-gray-700/50">
                         <div className="flex items-center justify-between">
                           <h3 className="text-sm font-semibold text-white">Уведомления</h3>
-                          {unreadNotifications > 0 && (
+                          {unreadCount > 0 && (
                             <span className="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full">
-                              {unreadNotifications} новых
+                              {unreadCount} новых
                             </span>
                           )}
                         </div>
                       </div>
                       <div className="max-h-96 overflow-y-auto">
-                        {notifications.map((notification) => (
-                          <div
-                            key={notification.id}
-                            className={`p-4 border-b border-gray-800/50 hover:bg-white/5 transition-colors ${
-                              !notification.read ? 'bg-blue-500/5' : ''
-                            }`}
-                          >
-                            <div className="flex items-start">
-                              <div className={`flex-shrink-0 mt-0.5 w-2 h-2 rounded-full ${
-                                !notification.read ? 'bg-blue-400 animate-pulse' : 'bg-gray-600'
-                              }`} />
-                              <div className="ml-3 flex-1">
-                                <p className="text-sm text-white">{notification.text}</p>
-                                <p className="text-xs text-gray-400 mt-1">{notification.time}</p>
+                        {notifications.length === 0 ? (
+                          <div className="p-8 text-center">
+                            <Bell className="w-12 h-12 text-gray-600 mx-auto mb-3" />
+                            <p className="text-sm text-gray-400">Нет уведомлений</p>
+                          </div>
+                        ) : (
+                          notifications.map((notification) => (
+                            <div
+                              key={notification.id}
+                              onClick={() => handleNotificationClick(notification)}
+                              className={`p-4 border-b border-gray-800/50 hover:bg-white/5 transition-colors cursor-pointer ${
+                                !notification.is_read ? 'bg-blue-500/5' : ''
+                              }`}
+                            >
+                              <div className="flex items-start">
+                                <div className={`flex-shrink-0 mt-0.5 w-2 h-2 rounded-full ${
+                                  !notification.is_read ? 'bg-blue-400 animate-pulse' : 'bg-gray-600'
+                                }`} />
+                                <div className="ml-3 flex-1">
+                                  <p className="text-sm font-medium text-white">{notification.title}</p>
+                                  <p className="text-xs text-gray-400 mt-1">{notification.message}</p>
+                                  <p className="text-xs text-gray-500 mt-1">
+                                    {new Date(notification.created_at).toLocaleString('ru-RU')}
+                                  </p>
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        ))}
+                          ))
+                        )}
                       </div>
                       <div className="p-3 border-t border-gray-700/50">
                         <Link

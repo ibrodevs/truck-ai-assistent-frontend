@@ -5,9 +5,12 @@ import Register from './components/Register'
 import Dashboard from './components/Dashboard'
 import Chat from './components/Chat'
 import DriverMatching from './components/DriverMatching'
+import DriverProfile from './components/DriverProfile'
 import History from './components/History'
 import Settings from './components/Settings'
 import Analytics from './components/Analytics'
+import Notifications from './components/Notifications'
+import Help from './components/Help'
 import NotFound from './components/NotFound'
 import ErrorBoundary from './components/ErrorBoundary'
 import Loading from './components/Loading'
@@ -83,6 +86,12 @@ function App() {
             } 
           />
           <Route 
+            path="/driver/:driverId" 
+            element={
+              user ? <DriverProfile user={user} /> : <Navigate to="/login" />
+            } 
+          />
+          <Route 
             path="/history" 
             element={
               user ? <History user={user} /> : <Navigate to="/login" />
@@ -98,6 +107,18 @@ function App() {
             path="/analytics" 
             element={
               user ? <Analytics user={user} /> : <Navigate to="/login" />
+            } 
+          />
+          <Route 
+            path="/notifications" 
+            element={
+              user ? <Notifications user={user} /> : <Navigate to="/login" />
+            } 
+          />
+          <Route 
+            path="/help" 
+            element={
+              user ? <Help user={user} /> : <Navigate to="/login" />
             } 
           />
           <Route 

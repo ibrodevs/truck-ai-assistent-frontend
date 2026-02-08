@@ -112,3 +112,25 @@ export const getAvailability = () => api.get('/auth/availability/')
 export const createAvailability = (data) => api.post('/auth/availability/create/', data)
 export const updateAvailability = (id, data) => api.put(`/auth/availability/${id}/update/`, data)
 export const deleteAvailability = (id) => api.delete(`/auth/availability/${id}/delete/`)
+
+// Notifications API
+export const getNotifications = (params) => api.get('/notifications/', { params })
+export const getUnreadCount = () => api.get('/notifications/unread-count/')
+export const markNotificationRead = (id) => api.post(`/notifications/${id}/mark-read/`)
+export const markAllNotificationsRead = () => api.post('/notifications/mark-all-read/')
+export const deleteNotification = (id) => api.delete(`/notifications/${id}/delete/`)
+export const createNotification = (data) => api.post('/notifications/create/', data)
+
+// Driver Ratings API
+export const getDriversList = () => api.get('/auth/drivers/')
+export const getDriverProfile = (id) => api.get(`/auth/drivers/${id}/`)
+export const getDriverRating = (driverId) => api.get(`/auth/ratings/driver/${driverId}/average/`)
+export const getDriverRatings = (driverId) => api.get(`/auth/ratings/driver/${driverId}/`)
+export const createDriverRating = (data) => api.post('/auth/ratings/create/', data)
+export const updateDriverRating = (id, data) => api.put(`/auth/ratings/${id}/update/`, data)
+export const deleteDriverRating = (id) => api.delete(`/auth/ratings/${id}/delete/`)
+
+// Analytics API
+export const getAnalyticsOverview = () => api.get('/ai/analytics/overview/')
+export const getAnalyticsActivity = (days = 7) => api.get('/ai/analytics/activity/', { params: { days } })
+export const getAnalyticsAdmin = () => api.get('/ai/analytics/admin/')
