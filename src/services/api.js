@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = 'http://localhost:8000/api'
+const API_BASE_URL = 'https://truck-ai-assistent-backend.onrender.com/api'
 
 // Создаем экземпляр axios
 const api = axios.create({
